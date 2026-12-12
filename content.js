@@ -181,7 +181,7 @@ window.PORTFOLIO = {
   activities: [
     {
       title: {"en": "Internship in China: Caofeidian College of Technology", "th": "ฝึกประสบการณ์วิชาชีพที่จีน Caofeidian College of Technology", "zh": "赴中国实习：曹妃甸职业技术学院"},
-      date: {"en": "9 Nov 2026 – 8 Jan 2027 · Ongoing", "th": "9 พ.ย. 2569 – 8 ม.ค. 2570 · กำลังฝึกงาน", "zh": "2026年11月9日 – 2027年1月8日 · 进行中"},
+      date: {"en": "9 Nov 2026 – 8 Jan 2027", "th": "9 พ.ย. 2569 – 8 ม.ค. 2570", "zh": "2026年11月9日 – 2027年1月8日"},
       sortDate: "2026-11",
       place: {"en": "China", "th": "ประเทศจีน", "zh": "中国"},
       role: {"en": "Intern student", "th": "นักศึกษาฝึกงาน", "zh": "实习生"},
