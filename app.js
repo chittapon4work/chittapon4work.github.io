@@ -577,6 +577,7 @@
   });
 
   render();
+  document.documentElement.classList.add('ready');   // show the filled page
   setupReveal();
   // Leaving the dropdown with Tab closes it
   document.addEventListener('focusin', function (e) { if (!e.target.closest('.lang-dd')) closeMenus(null); });

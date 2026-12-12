@@ -1241,6 +1241,12 @@ html {
   opacity: 0;
 }
 
+/* Until app.js has filled the page, show only the cover and avatar skeletons,
+   so half-filled parts do not appear and then jump down */
+html:not(.ready) :is(.top, .identity, .bio, .meta, .counts, .mobile-cards, .tabs, footer, .bottom-nav, .left-column, .right-column) {
+  visibility: hidden;
+}
+
 /* The picture could not be loaded: keep a plain, still box */
 .sk.error::after {
   display: none;
