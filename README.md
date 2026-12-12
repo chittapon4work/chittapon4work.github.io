@@ -116,9 +116,9 @@ name: { en: 'Your Name', th: 'ชื่อของคุณ', zh: '你的名字
 
 ## วิธีใส่รูป
 
-1. คัดลอกรูปไปไว้ในโฟลเดอร์ `images` เช่น `images/avatar.jpg`
+1. คัดลอกรูปไปไว้ในโฟลเดอร์ `images` เช่น `images/avatar.webp`
 2. ใส่ชื่อไฟล์ใน `content.js`:
-   - รูปโปรไฟล์: `avatar: 'images/avatar.jpg',`
+   - รูปโปรไฟล์: `avatar: 'images/avatar.webp',`
    - ภาพปกด้านบน: `banner: 'images/banner.jpg',`
    - ภาพผลงาน: `image: 'images/project1.png',`
 3. ถ้าปล่อยว่าง `''` จะแสดงเป็นกล่องสีเทาแทน

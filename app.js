@@ -26,6 +26,24 @@
   function fill(sel, html) { $all(sel).forEach(function (el) { el.innerHTML = html; }); }
   function cssUrl(path) { return 'url("' + String(path).replace(/["\\]/g, '\\$&') + '")'; }
 
+  // <img> with smaller copies for small screens (see images/sizes.js). `slot` is its width on the page.
+  var SIZES = window.IMAGE_SIZES || {};
+  var FULL_SLOT = '(max-width: 700px) calc(100vw - 75px), 500px';
+  var HALF_SLOT = '(max-width: 700px) calc(50vw - 40px), 250px';
+  function picture(src, alt, slot) {
+    var info = SIZES[src];
+    var extra = '';
+    if (info) {
+      extra = ' width="' + info[0] + '" height="' + info[1] + '"';
+      if (info[2].length) {
+        var set = info[2].map(function (w) { return src.replace(/(\.\w+)$/, '-' + w + '$1') + ' ' + w + 'w'; });
+        // sizes and srcset go before src, so the browser never fetches the large file first
+        extra += ' sizes="' + slot + '" srcset="' + esc(set.concat(src + ' ' + info[0] + 'w').join(', ')) + '"';
+      }
+    }
+    return '<img' + extra + ' alt="' + esc(alt) + '" loading="lazy" decoding="async" src="' + esc(src) + '">';
+  }
+
   // ---------- Language ----------
   function readStored() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
   function store(l) { try { localStorage.setItem(STORE_KEY, l); } catch (e) { /* private mode */ } }
@@ -117,17 +135,30 @@
     return '<a class="channel" href="' + esc(url) + '"' + newTab(url) + '>' + label + '<span class="ch-value">' + esc(c.value) + '</span></a>';
   }
 
-  // Fade a background image in once it has loaded (nothing happens if it is already cached).
-  function fadeIn(el, url) {
-    var img = new Image();
-    var done = function () { el.classList.remove('is-loading'); };
-    img.onload = done;
-    img.onerror = done;
-    img.src = url;
-    if (!img.complete) {
-      el.classList.add('is-loading');
-      setTimeout(done, 4000);
+  // Skeleton: a soft cover over a picture box, faded away once its picture has arrived.
+  var ARRIVED = {};   // pictures already shown once, so a language change does not flash them again
+  function skeleton(box, img, src) {
+    var veil = box.querySelector('.sk');
+    if (ARRIVED[src] || (img.complete && img.naturalWidth)) { if (veil) veil.remove(); return; }
+    if (!veil) {
+      veil = document.createElement('span');
+      veil.className = 'sk';
+      veil.setAttribute('aria-hidden', 'true');
+      box.appendChild(veil);
     }
+    veil.classList.remove('error', 'done');
+    img.addEventListener('load', function () {
+      ARRIVED[src] = true;
+      veil.classList.add('done');
+      setTimeout(function () { veil.remove(); }, REDUCED ? 0 : 450);
+    }, { once: true });
+    img.addEventListener('error', function () { veil.classList.add('error'); }, { once: true });
+  }
+  // The same for a picture used as a CSS background (cover and avatar).
+  function backgroundSkeleton(box, src) {
+    var img = new Image();
+    skeleton(box, img, src);
+    img.src = src;
   }
 
   // Cards below the fold fade in one by one. Without JS or IntersectionObserver they are simply visible.
@@ -222,14 +253,14 @@
     if (P.banner) {
       banner.style.backgroundImage = cssUrl(P.banner);
       banner.classList.add('has-image');
-      fadeIn(banner, P.banner);
+      backgroundSkeleton(banner, P.banner);
     }
     var avatar = $('#avatar');
     avatar.setAttribute('aria-label', name);
     if (P.avatar) {
       avatar.style.backgroundImage = cssUrl(P.avatar);
-      avatar.textContent = '';
-      fadeIn(avatar, P.avatar);
+      Array.prototype.slice.call(avatar.childNodes).forEach(function (n) { if (n.nodeType === 3) n.remove(); });
+      backgroundSkeleton(avatar, P.avatar);
     } else {
       avatar.textContent = ui('avatarPlaceholder');
     }
@@ -291,7 +322,7 @@
     $('#project-list').innerHTML = projects.map(function (p) {
       var title = t(p.title);
       var preview = p.image
-        ? '<div class="preview"><img src="' + esc(p.image) + '" alt="' + esc(title) + '" loading="lazy"></div>'
+        ? '<div class="preview">' + picture(p.image, title, FULL_SLOT) + '</div>'
         : '<div class="preview">' + esc(ui('imagePlaceholder')) + '</div>';
       var miniAvatar = P.avatar ? ' style="background-image:' + esc(cssUrl(P.avatar)) + '"' : '';
       return '<article class="post">' +
@@ -305,23 +336,16 @@
         '</div></div></article>';
     }).join('');
 
-    $all('.preview img').forEach(function (img) {
-      if (img.complete) return;
-      img.classList.add('is-loading');
-      var done = function () { img.classList.remove('is-loading'); };
-      img.addEventListener('load', done);
-      img.addEventListener('error', done);
-      setTimeout(done, 4000);
-    });
-
     // Other tab pages
     function intro(v) { return filled(v) ? '<p>' + esc(t(v)) + '</p>' : ''; }
     function gallery(list) {
       var imgs = (list || []).filter(function (src) { return String(src || '').trim(); }).slice(0, 4);
       if (!imgs.length) return '';
-      return '<div class="gallery g' + imgs.length + '">' + imgs.map(function (src) {
-        return '<div class="shot" data-zoom="' + esc(src) + '" style="background-image:' + esc(cssUrl(src)) + '">' +
-          '<img src="' + esc(src) + '" alt="" loading="lazy"></div>';
+      return '<div class="gallery g' + imgs.length + '">' + imgs.map(function (src, i) {
+        var half = imgs.length === 2 || imgs.length === 4 || (imgs.length === 3 && i > 0);
+        var backdrop = SIZES[src] ? SIZES[src][3] : src;   // tiny stand-in: it is blurred anyway
+        return '<div class="shot" data-zoom="' + esc(src) + '" style="background-image:' + esc(cssUrl(backdrop)) + '">' +
+          picture(src, '', half ? HALF_SLOT : FULL_SLOT) + '</div>';
       }).join('') + '</div>';
     }
     function activityCard(act) {
@@ -359,6 +383,10 @@
       (P.wechatQr && hasWechat
         ? '<figure class="wechat-qr"><img src="' + esc(P.wechatQr) + '" alt="' + esc(ui('wechatQr')) + '" width="160" height="160"><figcaption>' + esc(ui('wechatQr')) + '</figcaption></figure>'
         : '');
+
+    $all('.preview img, .shot img').forEach(function (img) {
+      skeleton(img.parentNode, img, img.getAttribute('src'));
+    });
 
     selectTab(currentTab);
     applySearch();

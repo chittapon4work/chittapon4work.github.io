@@ -35,6 +35,9 @@
   --preview-border: #E7E7E7;
   --preview-text: #5E5E5E;
 
+  --skeleton: #F1E9E2;       /* loading placeholder (soft beige) */
+  --skeleton-shine: #FBF7F4; /* the light that sweeps across it */
+
   /* Corner roundness */
   --radius-card: 18px;       /* side cards */
   --radius-image: 12px;      /* project pictures */
@@ -53,6 +56,11 @@
    ========================================================= */
 * {
   box-sizing: border-box;
+}
+
+/* Always keep the scrollbar space, so the page does not jump sideways when the content appears */
+html {
+  overflow-y: scroll;
 }
 
 body {
@@ -1200,17 +1208,42 @@ html {
   animation: lang-in .22s ease-out both;
 }
 
-/* Images fade in once they have loaded (the boxes keep their size) */
-.banner,
+/* Skeleton shown in a picture box until its picture arrives (app.js fades it away) */
 .avatar,
-.preview img {
-  transition: opacity .3s ease-out;
+.preview {
+  position: relative;
 }
 
-.banner.is-loading,
-.avatar.is-loading,
-.preview img.is-loading {
+.sk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--skeleton);
+  pointer-events: none;
+  transition: opacity .4s ease-out;
+}
+
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 20%, var(--skeleton-shine) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+.sk.done {
   opacity: 0;
+}
+
+/* The picture could not be loaded: keep a plain, still box */
+.sk.error::after {
+  display: none;
 }
 
 /* Cards fade in as they scroll into view (the class is added by app.js only) */
@@ -1236,6 +1269,10 @@ html {
     transition-duration: .001ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+
+  .sk::after {
+    display: none;
   }
 
   .reveal:not(.in) {
