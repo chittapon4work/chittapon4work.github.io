@@ -99,6 +99,10 @@
   }
   var NAV = ['home', 'projects', 'skills', 'experience', 'contact'];
 
+  // Links that leave the page open in a new tab; #tab, mailto: and local files do not.
+  function isExternal(url) { return /^(https?:)?\/\//i.test(String(url).trim()); }
+  function newTab(url) { return isExternal(url) ? ' target="_blank" rel="noopener noreferrer"' : ''; }
+
   // ---------- Contact channels ----------
   function channels() {
     return (P.contacts || []).filter(function (c) { return c && ICONS[c.type] && String(c.value || '').trim(); });
@@ -110,7 +114,7 @@
         '<button class="copy-btn" type="button" data-copy="' + esc(c.value) + '">' + esc(ui('copy')) + '</button></div>';
     }
     var url = c.type === 'email' ? 'mailto:' + c.value : (c.url || '#');
-    return '<a class="channel" href="' + esc(url) + '">' + label + '<span class="ch-value">' + esc(c.value) + '</span></a>';
+    return '<a class="channel" href="' + esc(url) + '"' + newTab(url) + '>' + label + '<span class="ch-value">' + esc(c.value) + '</span></a>';
   }
 
   // Fade a background image in once it has loaded (nothing happens if it is already cached).
@@ -206,6 +210,10 @@
     logo.setAttribute('aria-label', name);
     var resumeUrl = String(P.resumeUrl || '').trim();
     $('#resume').href = resumeUrl || '#';
+    if (isExternal(resumeUrl)) {
+      $('#resume').target = '_blank';
+      $('#resume').rel = 'noopener noreferrer';
+    }
     $('#resume').hidden = !resumeUrl || resumeUrl === '#';
     $('#bio').textContent = t(P.bio);
 
@@ -234,7 +242,7 @@
     meta.innerHTML =
       (filled(P.location) ? '<span>&#9678; ' + esc(t(P.location)) + '</span>' : '') +
       (filled(link.label) && linkUrl
-        ? '<span>&#8599; <a href="' + esc(linkUrl) + '"' + (linkTab ? ' data-open="' + linkTab + '"' : '') + '>' + esc(t(link.label)) + '</a></span>'
+        ? '<span>&#8599; <a href="' + esc(linkUrl) + '"' + (linkTab ? ' data-open="' + linkTab + '"' : newTab(linkUrl)) + '>' + esc(t(link.label)) + '</a></span>'
         : '') +
       (filled(P.joined) ? '<span>&#9633; ' + esc(t(P.joined)) + '</span>' : '');
     meta.hidden = !meta.innerHTML;
@@ -278,7 +286,7 @@
 
     // Projects
     function actionLink(url, label) {
-      return url ? '<a href="' + esc(url) + '">' + label + '</a>' : '';
+      return url ? '<a href="' + esc(url) + '"' + newTab(url) + '>' + label + '</a>' : '';
     }
     $('#project-list').innerHTML = projects.map(function (p) {
       var title = t(p.title);
