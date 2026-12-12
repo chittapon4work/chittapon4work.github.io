@@ -328,19 +328,6 @@ a {
   box-shadow: inset 3px 0 0 var(--orange);
 }
 
-.lang-side {
-  margin: 16px 0 0;
-  text-align: center;
-}
-
-.lang-side .lang-menu {
-  top: auto;
-  bottom: calc(100% + 6px);
-  left: 0;
-  right: auto;
-  text-align: left;
-}
-
 .top small,
 .subtle {
   color: var(--muted);
@@ -1018,11 +1005,6 @@ a.channel:hover strong {
 
   .logo {
     margin-left: 12px;
-  }
-
-  /* Narrow left menu: the switch in the top bar is enough */
-  .lang-side {
-    display: none;
   }
 }
 

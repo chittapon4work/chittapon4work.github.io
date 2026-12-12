@@ -183,7 +183,7 @@
     $('#project-search').hidden = !hasProjects;
     if (!hasProjects && currentTab === 'projects') currentTab = 'skills';
 
-    // Language switches
+    // Language switch (top bar)
     fill('[data-lang-switch]', '<div class="lang-dd">' +
       '<button type="button" class="lang-btn" data-lang-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="Language: ' + esc(LANG_NAME[lang]) + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>' +
@@ -492,11 +492,9 @@
     if (!el) return;
     if (el.hasAttribute('data-lang-toggle')) { toggleMenu(el.closest('.lang-dd')); return; }
     if (el.dataset.lang) {
-      var idx = $all('[data-lang-toggle]').indexOf(el.closest('.lang-dd').querySelector('[data-lang-toggle]'));
       closeMenus(null);
       setLang(el.dataset.lang);
-      var back = $all('[data-lang-toggle]')[idx];
-      if (back) back.focus();
+      $('[data-lang-toggle]').focus();
       return;
     }
     if (el.dataset.open) { e.preventDefault(); showTab(el.dataset.open); return; }
