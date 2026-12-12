@@ -320,7 +320,8 @@
       var imgs = (list || []).filter(function (src) { return String(src || '').trim(); }).slice(0, 4);
       if (!imgs.length) return '';
       return '<div class="gallery g' + imgs.length + '">' + imgs.map(function (src) {
-        return '<img src="' + esc(src) + '" alt="" loading="lazy" data-zoom>';
+        return '<div class="shot" data-zoom="' + esc(src) + '" style="background-image:' + esc(cssUrl(src)) + '">' +
+          '<img src="' + esc(src) + '" alt="" loading="lazy"></div>';
       }).join('') + '</div>';
     }
     function activityCard(act) {
@@ -471,9 +472,13 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.innerHTML = '<img src="' + esc(src) + '" alt="">';
+    var root = document.documentElement;
+    var overflow = root.style.overflow;
+    root.style.overflow = 'hidden';
     function close() {
       document.removeEventListener('keydown', onKey, true);
       box.classList.remove('show');
+      root.style.overflow = overflow;
       setTimeout(function () { box.remove(); }, REDUCED ? 0 : 200);
     }
     function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); close(); } }
@@ -487,7 +492,8 @@
   // One click handler for everything, so buttons keep working after the language changes.
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.lang-dd')) closeMenus(null);
-    if (e.target.matches && e.target.matches('img[data-zoom]')) { zoom(e.target.currentSrc || e.target.src); return; }
+    var shot = e.target.closest('[data-zoom]');
+    if (shot) { zoom(shot.dataset.zoom); return; }
     var el = e.target.closest('[data-lang-toggle],[data-lang],[data-open],[data-nav],[data-home],[data-tab],[data-copy]');
     if (!el) return;
     if (el.hasAttribute('data-lang-toggle')) { toggleMenu(el.closest('.lang-dd')); return; }

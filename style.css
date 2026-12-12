@@ -672,18 +672,37 @@ footer {
   background: var(--preview-bg);
 }
 
-.gallery img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* Each picture is shown whole; where its shape differs from the frame,
+   a blurred copy of it fills the rest, so nobody is ever cut off. */
+.shot {
+  position: relative;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
   cursor: zoom-in;
 }
 
+.shot::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  background: inherit;
+  filter: blur(16px) brightness(.85);
+}
+
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .gallery.g1 { aspect-ratio: 1.9; }
-.gallery.g2 { grid-template-columns: 1fr 1fr; aspect-ratio: 1.9; }
-.gallery.g3 { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr); aspect-ratio: 1.5; }
-.gallery.g3 img:first-child { grid-column: 1 / -1; }
+.gallery.g2 { grid-template-columns: 1fr 1fr; aspect-ratio: 1.5; }
+.gallery.g3 { grid-template-columns: 1fr 1fr; }
+.gallery.g3 .shot { aspect-ratio: 1; }
+.gallery.g3 .shot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 .gallery.g4 { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); aspect-ratio: 1.9; }
 
 .lightbox {
@@ -694,6 +713,8 @@ footer {
   place-items: center;
   padding: 16px;
   background: rgba(0, 0, 0, .82);
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;   /* the page behind does not scroll */
   opacity: 0;
   transition: opacity .2s ease-out;
   cursor: zoom-out;
@@ -704,8 +725,10 @@ footer {
 }
 
 .lightbox img {
-  max-width: 100%;
-  max-height: 100%;
+  max-width: 92vw;
+  max-height: 88vh;
+  max-height: 88dvh;          /* phones: the part not covered by browser bars */
+  object-fit: contain;
   border-radius: 8px;
   transform: scale(.97);
   transition: transform .2s ease-out;
