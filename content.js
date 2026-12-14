@@ -166,7 +166,7 @@ window.PORTFOLIO = {
         zh: '理学学士 · 学习创新与信息技术',
       },
       place: { en: 'Rajamangala University of Technology Thanyaburi (RMUTT)', th: 'มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี', zh: 'Rajamangala University of Technology Thanyaburi（泰国）' },
-      dates: { en: '', th: '', zh: '' },  // Years, e.g. { en: '2021 – 2025' } (empty = hidden)
+      dates: { en: 'Jul 2023 – Present', th: 'ก.ค. 2566 – ปัจจุบัน', zh: '2023年7月 – 至今' },  // Years, e.g. { en: '2021 – 2025' } (empty = hidden)
       text: {                           // What you learned or did
         en: 'Foundation in programming logic, Python, C#, C++, HTML, CSS, JavaScript and SQL, plus game making, VR media and AI automation.',
         th: 'พื้นฐานตรรกะการเขียนโปรแกรม Python, C#, C++, HTML, CSS, JavaScript และ SQL รวมถึงการสร้างเกม สื่อ VR และระบบอัตโนมัติด้วย AI',
