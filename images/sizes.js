@@ -1,6 +1,51 @@
 // For each picture: [width, height, smaller copies (name-480.webp, name-800.webp), tiny blurred stand-in].
 // A picture that is not listed here still works, it is just loaded as it is.
 window.IMAGE_SIZES = {
+ "images/activities/brics-2026-group.webp": [
+  960,
+  720,
+  [
+   480,
+   800
+  ],
+  "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAAAwBgCdASoYABIAPrVQoEwnJKMiKAqo4BaJbACdMtVAHoGIV+gAfmAfUIh2WMqjZ4TlKf5gnwe4+bMAAP7VyjkXeyO4F78+wShaoJXL69DFX9XR3oYiniLzc2EqBs9DdQ3JjtEgQBQ1KIf20XKS+NzcbgXYuuVk3mgBG0fjLbSY5nYmcswlACw1fyvRqVy4Mh2sG+DySAkbMLj9dlz61iOHKNWZfdSgIQWAIUqx8fF0jAag4HsTJgCtv/86ObF/lkbPlIlHu/LzKYGJJucj+uq/NA0+4K12TQNPuBt9/EGraBzMOY1ipeQEwSCUmwAA"
+ ],
+ "images/activities/brics-2026-stage.webp": [
+  960,
+  720,
+  [
+   480,
+   800
+  ],
+  "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAADQBgCdASoYABIAPrVSo00nJKMiKAgA4BaJZACxH1pEUIHyCfzeBmKAP4AdgAdgmioddHa644xqGEHR0RjHzngA/t/07JaUCy6LwpljMUqgro+T05yHetreJXXfX1XNZwBisUTmpQ8HhU1GqHztNSAYQW7jUSoCINlxCyIRCZ7NQeeZ/gZW7Rb0ci0bwoXHwCu96+WKjzA9lWXDaB20KovcthcOkIxaNPShj6guMLFr1ocgqvy9BXSeitrgRcR6sE8NQ0hUGnydbVYAAexwfiBHSBn3zNWKJ1P/KrJ/X6aYofe4l5VzckPUAaZlEELLB0PyEAE/JrduVZlKAASLAAAA"
+ ],
+ "images/activities/brics-2026-team.webp": [
+  960,
+  720,
+  [
+   480,
+   800
+  ],
+  "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASoYABIAPrVQoUwnJKMiKAqo4BaJbACdMwtv/gHnV7s6VrPw1dvVKeVoZjBAAP7traaBQlCqTc6XRoVItd6lC67k6RYJqh/q2EqQfjTmdi9qhLRhtudgCwKUFBTdIu7SLcGLQ9AY7NfmaLKXKRkXYXOTp9FubiPCyndzTitPfXbqhyToVPMiarB4SzE3gAAA"
+ ],
+ "images/activities/brics-2026-1.webp": [
+  1440,
+  2132,
+  [
+   480,
+   800
+  ],
+  "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBQCdASoWACAAPp1CmUmlpCKhN+gAsBOJQBj8hjQVz3an1YVMTmXEHkF6BZw/bf8AAP72d4v4F7IT3t6Dz+jccW7p5sQNayIWTu1Fnyr1X0yQHidERxtpnZhB58kDG754QqT656xIBJy+w2AW44eo2QSvMqDOprvCcOoB1jd7LY+z7QGmr3yAShN18DPsxPEfshUBNPp5Mmm6QMXsFwWTbSnM7g5oRpkGAA3PNaBg6YwR0XnSe60x0xu08r2wami0j8I1UvkBpR3heBCMkZKBf4ERhPwAAAA="
+ ],
+ "images/activities/brics-2026-2.webp": [
+  1440,
+  2080,
+  [
+   480,
+   800
+  ],
+  "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASoWACAAPq1GmkmmI6IhMAwAwBWJQBkAiYhfIU7K9dGuNTQRk8P2aE3HD8hbxR+RAAD+9Vk8TJaXTGipiSWw3qcKLDXtypAH1sFnj0jqu5xnxLXIvDLlZf+nCYJsLtZCy1kUdf/Fgb7m90xU4DKZw7PhoUrMrHBXaXtY4PkwwTHKFWOeOei9t6hg6b8/iPwOZCsVq1Q25FLM67bBI2VE/LTc2/7BPSa+D936caT4ORpwJmZtx+uvZJaCEYTIcHBw2ye+4L4m+IGk6X3u8Ipqy3WiW6nwAA=="
+ ],
  "images/activities/childrens-day-vr-1.webp": [
   960,
   440,

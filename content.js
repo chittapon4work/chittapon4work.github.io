@@ -25,6 +25,7 @@ window.PORTFOLIO = {
       pinned: 'Pinned', demo: 'Demo', code: 'Code', details: 'Details',
       searchPlaceholder: 'Search projects', emptySearch: 'No matching projects.',
       latestUpdates: 'Latest updates', updateWord: 'Update', topSkills: 'Top skills', findMeOn: 'Find me on',
+      prevPicture: 'Previous picture', nextPicture: 'Next picture', pictureViewer: 'Pictures',
       copy: 'Copy', copied: 'Copied', wechatQr: 'WeChat QR code',
       education: 'Education', countsA: '{a} Activities', countsAOne: '{a} Activity',
       coverPlaceholder: 'COVER PLACEHOLDER', avatarPlaceholder: 'AVATAR', imagePlaceholder: 'PROJECT IMAGE PLACEHOLDER',
@@ -39,6 +40,7 @@ window.PORTFOLIO = {
       pinned: 'ปักหมุด', demo: 'ทดลองใช้', code: 'โค้ด', details: 'รายละเอียด',
       searchPlaceholder: 'ค้นหาผลงาน', emptySearch: 'ไม่พบผลงานที่ตรงกัน',
       latestUpdates: 'อัปเดตล่าสุด', updateWord: 'อัปเดต', topSkills: 'ทักษะเด่น', findMeOn: 'ติดตามฉันได้ที่',
+      prevPicture: 'รูปก่อนหน้า', nextPicture: 'รูปถัดไป', pictureViewer: 'ดูรูปภาพ',
       copy: 'คัดลอก', copied: 'คัดลอกแล้ว', wechatQr: 'คิวอาร์โค้ด WeChat',
       education: 'การศึกษา', countsA: '{a} กิจกรรม', countsAOne: '{a} กิจกรรม',
       coverPlaceholder: 'ภาพปกตัวอย่าง', avatarPlaceholder: 'รูปโปรไฟล์', imagePlaceholder: 'ภาพผลงานตัวอย่าง',
@@ -53,6 +55,7 @@ window.PORTFOLIO = {
       pinned: '置顶', demo: '演示', code: '代码', details: '详情',
       searchPlaceholder: '搜索项目', emptySearch: '没有匹配的项目。',
       latestUpdates: '最新动态', updateWord: '动态', topSkills: '主要技能', findMeOn: '在这里找到我',
+      prevPicture: '上一张', nextPicture: '下一张', pictureViewer: '图片浏览',
       copy: '复制', copied: '已复制', wechatQr: '微信二维码',
       education: '教育背景', countsA: '{a} 项活动', countsAOne: '{a} 项活动',
       coverPlaceholder: '封面占位图', avatarPlaceholder: '头像', imagePlaceholder: '项目图片占位',
@@ -177,8 +180,20 @@ window.PORTFOLIO = {
 
   // ---------- Activities during my studies, newest first (shown in the Experience tab) ----------
   // Copy one { ... }, block to add another. An activity with an empty title is hidden.
-  // Pictures: put the files in images/activities/ and list them in `images` (1 to 4 pictures).
+  // Pictures: put the files in images/activities/ and list them in `images` (any number; with 5 or more the card
+  // shows the first 5, and a "+N" on the fifth counts the rest).
   activities: [
+    {
+      title: {"en": "Bronze Medal and Second Prize, 2026 BRICS Skills Competition (International Final)", "th": "เหรียญทองแดงและรางวัล Second Prize การแข่งขัน 2026 BRICS Skills Competition (รอบชิงชนะเลิศนานาชาติ)", "zh": "2026金砖国家职业技能大赛国际总决赛 铜牌、二等奖"},
+      date: {"en": "26–28 Dec 2026", "th": "26–28 ธ.ค. 2569", "zh": "2026年12月26–28日"},
+      sortDate: "2026-12",
+      place: {"en": "Beijing Polytechnic University, Beijing", "th": "Beijing Polytechnic University กรุงปักกิ่ง", "zh": "北京科技职业大学（北京）"},
+      role: {"en": "Module 1 (IT and AI test) and Module 3 (data annotation)", "th": "ทำ Module 1 (ข้อสอบไอทีและ AI) และ Module 3 (การกำกับป้ายข้อมูล)", "zh": "负责模块一（信息技术与AI理论）和模块三（数据标注）"},
+      text: {"en": "Competed in a team of three for Caofeidian College of Technology in BRICS-FS-67, IT Application Innovation & AI Cross-Border Multilingual Cultural Applications. The six-hour contest covered an IT and AI test, Chinese paper-cut images with descriptions, Chinese and English image captions with data annotation for AI training, and AI image generation.", "th": "แข่งเป็นทีม 3 คนในนาม Caofeidian College of Technology รายการ BRICS-FS-67 IT Application Innovation & AI Cross-Border Multilingual Cultural Applications ใช้เวลาแข่ง 6 ชั่วโมง มีข้อสอบไอทีและ AI ภาพตัดกระดาษจีนพร้อมคำอธิบาย การเขียนบรรยายภาพภาษาจีนและอังกฤษพร้อมกำกับป้ายข้อมูลเพื่อสอน AI และการสร้างภาพด้วย AI", "zh": "以三人团队代表曹妃甸职业技术学院参加 BRICS-FS-67 信创与AI跨境多语种文化应用赛项。比赛时长六小时，内容包括信息技术与AI知识测试、中国剪纸图像及描述、中英文图像描述与AI训练数据标注，以及AI图像生成。"},
+      images: ["images/activities/brics-2026-1.webp", "images/activities/brics-2026-2.webp", "images/activities/brics-2026-stage.webp", "images/activities/brics-2026-team.webp", "images/activities/brics-2026-group.webp"],
+      links: [],
+      tags: [{"en": "Award", "th": "รางวัล", "zh": "获奖"}, {"en": "AI", "th": "AI", "zh": "人工智能"}, {"en": "Teamwork", "th": "ทำงานเป็นทีม", "zh": "团队合作"}],
+    },
     {
       title: {"en": "Internship in China: Caofeidian College of Technology", "th": "ฝึกประสบการณ์วิชาชีพที่จีน Caofeidian College of Technology", "zh": "赴中国实习：曹妃甸职业技术学院"},
       date: {"en": "9 Nov 2026 – 8 Jan 2027", "th": "9 พ.ย. 2569 – 8 ม.ค. 2570", "zh": "2026年11月9日 – 2027年1月8日"},

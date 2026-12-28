@@ -30,6 +30,7 @@
   var SIZES = window.IMAGE_SIZES || {};
   var FULL_SLOT = '(max-width: 700px) calc(100vw - 75px), 500px';
   var HALF_SLOT = '(max-width: 700px) calc(50vw - 40px), 250px';
+  var THIRD_SLOT = '(max-width: 700px) calc(33vw - 26px), 166px';
   function picture(src, alt, slot) {
     var info = SIZES[src];
     var extra = '';
@@ -339,13 +340,17 @@
     // Other tab pages
     function intro(v) { return filled(v) ? '<p>' + esc(t(v)) + '</p>' : ''; }
     function gallery(list) {
-      var imgs = (list || []).filter(function (src) { return String(src || '').trim(); }).slice(0, 4);
-      if (!imgs.length) return '';
-      return '<div class="gallery g' + imgs.length + '">' + imgs.map(function (src, i) {
-        var half = imgs.length === 2 || imgs.length === 4 || (imgs.length === 3 && i > 0);
+      var all = (list || []).filter(function (src) { return String(src || '').trim(); });
+      if (!all.length) return '';
+      var imgs = all.slice(0, 5);   // the rest are reached through the enlarged view
+      var more = all.length - imgs.length;
+      var set = all.length > 1 ? ' data-set="' + esc(JSON.stringify(all)) + '"' : '';
+      return '<div class="gallery g' + imgs.length + '"' + set + '>' + imgs.map(function (src, i) {
+        var half = imgs.length === 2 || imgs.length === 4 || (imgs.length === 3 && i > 0) || (imgs.length === 5 && i < 2);
+        var slot = half ? HALF_SLOT : imgs.length === 5 ? THIRD_SLOT : FULL_SLOT;
         var backdrop = SIZES[src] ? SIZES[src][3] : src;   // tiny stand-in: it is blurred anyway
-        return '<div class="shot" data-zoom="' + esc(src) + '" style="background-image:' + esc(cssUrl(backdrop)) + '">' +
-          picture(src, '', half ? HALF_SLOT : FULL_SLOT) + '</div>';
+        return '<div class="shot" data-zoom="' + esc(src) + '" data-index="' + i + '" style="background-image:' + esc(cssUrl(backdrop)) + '">' +
+          picture(src, '', slot) + (more && i === 4 ? '<span class="more">+' + more + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     }
     function activityCard(act) {
@@ -493,35 +498,95 @@
     if (open) { var cur = dd.querySelector('[aria-selected=true]') || opts[0]; if (cur) cur.focus(); }
   }
 
-  // Tap a picture of an activity to see it larger
-  function zoom(src) {
+  // Tap a picture of an activity to see it larger. With several pictures, the arrows,
+  // the arrow keys or a swipe go through all of them.
+  function zoom(list, at) {
+    var many = list.length > 1;
     var box = document.createElement('div');
-    box.className = 'lightbox';
+    box.className = 'lightbox' + (many ? ' multi' : '');
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.innerHTML = '<img src="' + esc(src) + '" alt="">';
+    box.setAttribute('aria-label', ui('pictureViewer'));
+    box.tabIndex = -1;
+    function arrow(cls, step, label, path) {
+      return '<button class="lb-btn ' + cls + '" type="button" data-step="' + step + '" aria-label="' + esc(label) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg></button>';
+    }
+    box.innerHTML = '<img alt="" draggable="false">' + (many
+      ? arrow('lb-prev', -1, ui('prevPicture'), 'm15 5-7 7 7 7') +
+        '<span class="lb-count" aria-live="polite"></span>' +
+        arrow('lb-next', 1, ui('nextPicture'), 'm9 5 7 7-7 7')
+      : '');
+    var img = box.querySelector('img');
+    function show(i) {
+      at = (i + list.length) % list.length;   // after the last comes the first
+      img.src = list[at];
+      if (many) box.querySelector('.lb-count').textContent = (at + 1) + ' / ' + list.length;
+    }
+    show(at);
     var root = document.documentElement;
     var overflow = root.style.overflow;
+    var opener = document.activeElement;
     root.style.overflow = 'hidden';
     function close() {
       document.removeEventListener('keydown', onKey, true);
       box.classList.remove('show');
       root.style.overflow = overflow;
+      if (many && opener && opener.focus) opener.focus({ preventScroll: true });
       setTimeout(function () { box.remove(); }, REDUCED ? 0 : 200);
     }
-    function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); close(); } }
-    box.addEventListener('click', close);
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (!many || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        e.stopPropagation();
+        show(at + (e.key === 'ArrowRight' ? 1 : -1));
+      } else if (e.key === 'Tab') {   // keep the focus on the two buttons
+        e.preventDefault();
+        var prev = box.querySelector('.lb-prev');
+        (document.activeElement === prev ? box.querySelector('.lb-next') : prev).focus();
+      }
+    }
+    var start = null;       // where a one-finger touch began
+    var swiped = false;     // so the end of a swipe is not also taken as a tap
+    box.addEventListener('pointerdown', function (e) {
+      swiped = false;
+      var zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
+      start = many && e.isPrimary && e.pointerType !== 'mouse' && !zoomed ? { x: e.clientX, y: e.clientY } : null;
+    });
+    box.addEventListener('pointercancel', function () { start = null; });
+    box.addEventListener('pointerup', function (e) {
+      if (!start || !e.isPrimary) return;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      swiped = true;
+      show(at + (dx < 0 ? 1 : -1));
+    });
+    box.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var btn = e.target.closest('[data-step]');
+      if (btn) show(at + Number(btn.dataset.step));
+      else if (!swiped) close();
+    });
     document.addEventListener('keydown', onKey, true);
     document.body.appendChild(box);
     void box.offsetWidth;
     box.classList.add('show');
+    if (many) box.focus({ preventScroll: true });
   }
 
   // One click handler for everything, so buttons keep working after the language changes.
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.lang-dd')) closeMenus(null);
     var shot = e.target.closest('[data-zoom]');
-    if (shot) { zoom(shot.dataset.zoom); return; }
+    if (shot) {
+      var set = shot.closest('[data-set]');
+      if (set) zoom(JSON.parse(set.dataset.set), Number(shot.dataset.index));
+      else zoom([shot.dataset.zoom], 0);
+      return;
+    }
     var el = e.target.closest('[data-lang-toggle],[data-lang],[data-open],[data-nav],[data-home],[data-tab],[data-copy]');
     if (!el) return;
     if (el.hasAttribute('data-lang-toggle')) { toggleMenu(el.closest('.lang-dd')); return; }
