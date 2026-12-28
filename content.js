@@ -135,6 +135,20 @@ window.PORTFOLIO = {
       details: '',                      // Link to more details ('' = hide the Details link)
     },
     {
+      title: { en: 'Virtual Reality Technology Innovation for Learning Thai Traditional Architecture', th: 'นวัตกรรมเทคโนโลยีความเป็นจริงเสมือนการเรียนรู้สถาปัตยกรรมบ้านเรือนไทย', zh: '泰式传统民居建筑虚拟现实学习创新' },
+      text: {
+        en: 'A VR app for Meta Quest that teaches the architecture of traditional Thai houses. Learners take a model house apart and put it back together, practise four woodworking steps with a saw, chisel and hammer, work a traditional window latch, and point at parts of the house to see their names. A Hanuman guide explains with an AI voice, in Thai and English. Built with Unity, C#, Meta XR SDK and Blender. In a team of 3, I made the 3D models and did the Unity work. Silver medal, RMUTT Innovation and Invention Awards 2026.',
+        th: 'สื่อ VR บน Meta Quest สำหรับเรียนรู้สถาปัตยกรรมบ้านเรือนไทย\nผู้เรียนถอดและประกอบแบบจำลองบ้าน ฝึกงานไม้ 4 ขั้นด้วยเลื่อย สิ่ว และค้อน ลองใช้กลอนหน้าต่างแบบไทย และชี้ชิ้นส่วนเพื่อดูชื่อ\nมีหนุมานนำชมด้วยเสียง AI ใช้ได้ทั้งภาษาไทยและอังกฤษ\nสร้างด้วย Unity, C#, Meta XR SDK และ Blender ทำโมเดล 3 มิติและทำ Unity ในทีม 3 คน\nได้เหรียญเงิน RMUTT Innovation and Invention Awards 2026',
+        zh: '一款运行于 Meta Quest 的虚拟现实应用，用于学习泰式传统民居建筑。学习者可以拆解并组装房屋模型，使用锯子、凿子和锤子练习四个木工步骤，操作传统窗闩，并指向房屋构件查看名称。哈努曼向导以 AI 语音讲解，支持泰语和英语。使用 Unity、C#、Meta XR SDK 和 Blender 开发。团队共 3 人，我负责 3D 模型制作和 Unity 开发。荣获 RMUTT 创新发明奖 2026 银奖。',
+      },
+      date: { en: 'Completed · Graduation project', th: 'เสร็จแล้ว · โปรเจกต์จบการศึกษา', zh: '已完成 · 毕业设计' },
+      images: ['images/thaihouse-vr-1.webp', 'images/thaihouse-vr-2.webp', 'images/thaihouse-vr-3.webp', 'images/thaihouse-vr-4.webp', 'images/thaihouse-vr-5.webp'],   // Picture grid, as on activities
+      pinned: false,
+      demo: '',
+      code: '',
+      details: '#award-rmutt-2026',     // Opens the Experience tab at the activity with this id
+    },
+    {
       title: { en: 'Hanzi lookup: Chinese character dictionary', th: 'Hanzi lookup เว็บค้นวิธีเขียนตัวอักษรจีน', zh: 'Hanzi lookup：汉字查询网站' },
       text: {
         en: 'A website for looking up how to write Chinese characters: type pinyin (even whole sentences), then see stroke-order animation and writing practice, readings, meanings and example sentences. The interface is in Thai, English, Russian and French. A static site with no server and no framework, built by me.',
@@ -217,12 +231,13 @@ window.PORTFOLIO = {
       tags: [{"en": "Outreach", "th": "ประชาสัมพันธ์", "zh": "招生宣传"}, {"en": "VR", "th": "VR", "zh": "虚拟现实"}],
     },
     {
+      id: "award-rmutt-2026",
       title: {"en": "Silver Medal, RMUTT Innovation and Invention Awards 2026", "th": "เหรียญเงิน RMUTT Innovation and Invention Awards 2026", "zh": "RMUTT 创新发明奖 2026 银奖"},
       date: {"en": "9–10 Jul 2026", "th": "9–10 ก.ค. 2569", "zh": "2026年7月9–10日"},
       sortDate: "2026-07",
       place: {"en": "RMUTT", "th": "มทร.ธัญบุรี", "zh": "RMUTT（泰国）"},
       role: {"en": "Development team lead (team of 3)", "th": "หัวหน้าทีมพัฒนา (ทีม 3 คน)", "zh": "开发组长（3人团队）"},
-      text: {"en": "Won a silver medal for “Virtual reality learning innovation on traditional Thai house architecture”.", "th": "ได้รับรางวัลระดับเหรียญเงินจากผลงาน “นวัตกรรมเทคโนโลยีความเป็นจริงเสมือนการเรียนรู้สถาปัตยกรรมบ้านเรือนไทย”", "zh": "作品《泰式传统民居建筑虚拟现实学习创新》荣获银奖。"},
+      text: {"en": "Won a silver medal for “Virtual Reality Technology Innovation for Learning Thai Traditional Architecture”.", "th": "ได้รับรางวัลระดับเหรียญเงินจากผลงาน “นวัตกรรมเทคโนโลยีความเป็นจริงเสมือนการเรียนรู้สถาปัตยกรรมบ้านเรือนไทย”", "zh": "作品《泰式传统民居建筑虚拟现实学习创新》荣获银奖。"},
       images: ["images/activities/innovation-awards-1.webp"],
       links: [{"label": {"en": "View original post", "th": "ดูโพสต์ต้นฉบับ", "zh": "查看原帖"}, "url": "https://www.facebook.com/share/1NMHudwGWH/"}],
       tags: [{"en": "Award", "th": "รางวัล", "zh": "获奖"}, {"en": "VR", "th": "VR", "zh": "虚拟现实"}, {"en": "Teamwork", "th": "ทำงานเป็นทีม", "zh": "团队合作"}],

@@ -318,13 +318,16 @@
 
     // Projects
     function actionLink(url, label) {
-      return url ? '<a href="' + esc(url) + '"' + newTab(url) + '>' + label + '</a>' : '';
+      // "#some-id" of an activity: open the Experience tab at that card
+      var card = activities.some(function (a) { return a.id && url === '#' + a.id; });
+      var how = card ? ' data-open="experience" data-card="' + esc(url.slice(1)) + '"' : newTab(url);
+      return url ? '<a href="' + esc(url) + '"' + how + '>' + label + '</a>' : '';
     }
     $('#project-list').innerHTML = projects.map(function (p) {
       var title = t(p.title);
-      var preview = p.image
+      var preview = gallery(p.images) || (p.image
         ? '<div class="preview">' + picture(p.image, title, FULL_SLOT) + '</div>'
-        : '<div class="preview">' + esc(ui('imagePlaceholder')) + '</div>';
+        : '<div class="preview">' + esc(ui('imagePlaceholder')) + '</div>');
       var miniAvatar = P.avatar ? ' style="background-image:' + esc(cssUrl(P.avatar)) + '"' : '';
       return '<article class="post">' +
         (p.pinned ? '<div class="pin"><span class="pin-mark" aria-hidden="true">&#9670;</span> &nbsp; ' + esc(ui('pinned')) + '</div>' : '') +
@@ -348,8 +351,7 @@
       return '<div class="gallery g' + imgs.length + '"' + set + '>' + imgs.map(function (src, i) {
         var half = imgs.length === 2 || imgs.length === 4 || (imgs.length === 3 && i > 0) || (imgs.length === 5 && i < 2);
         var slot = half ? HALF_SLOT : imgs.length === 5 ? THIRD_SLOT : FULL_SLOT;
-        var backdrop = SIZES[src] ? SIZES[src][3] : src;   // tiny stand-in: it is blurred anyway
-        return '<div class="shot" data-zoom="' + esc(src) + '" data-index="' + i + '" style="background-image:' + esc(cssUrl(backdrop)) + '">' +
+        return '<div class="shot" data-zoom="' + esc(src) + '" data-index="' + i + '">' +
           picture(src, '', slot) + (more && i === 4 ? '<span class="more">+' + more + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     }
@@ -361,7 +363,7 @@
         return actionLink(l.url, esc(t(l.label)) + ' &#8599;');
       }).join('');
       var miniAvatar = P.avatar ? ' style="background-image:' + esc(cssUrl(P.avatar)) + '"' : '';
-      return '<article class="post activity">' +
+      return '<article class="post activity"' + (act.id ? ' id="' + esc(act.id) + '"' : '') + '>' +
         '<div class="post-body"><div class="mini-avatar" aria-hidden="true"' + miniAvatar + '></div><div>' +
         '<div class="byline"><strong>' + esc(name) + '</strong><span>' + esc(P.handle) + '</span></div>' +
         (meta ? '<div class="activity-meta">' + meta + '</div>' : '') +
@@ -477,6 +479,16 @@
       void page.offsetWidth;
       page.classList.add('lang-in');
     }
+  }
+
+  // Scroll to one activity card; the focus goes there too, for keyboard users.
+  function showCard(id) {
+    selectTab('experience');
+    var card = document.getElementById(id);
+    card.classList.remove('reveal', 'in');
+    card.tabIndex = -1;
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ behavior: SMOOTH, block: 'start' });
   }
 
   // Language dropdown
@@ -596,7 +608,11 @@
       $('[data-lang-toggle]').focus();
       return;
     }
-    if (el.dataset.open) { e.preventDefault(); showTab(el.dataset.open); return; }
+    if (el.dataset.open) {
+      e.preventDefault();
+      if (el.dataset.card) showCard(el.dataset.card); else showTab(el.dataset.open);
+      return;
+    }
     if (el.dataset.nav) { showTab(el.dataset.nav); return; }
     if (el.hasAttribute('data-home')) { window.scrollTo({ top: 0, behavior: SMOOTH }); return; }
     if (el.dataset.tab) {

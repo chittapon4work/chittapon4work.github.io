@@ -647,6 +647,9 @@ footer {
 }
 
 /* Activities (post-style cards, like projects) */
+.activity[id] { scroll-margin-top: 8px; }   /* Details links land here */
+.activity:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
 .activity-list {
   border-top: 1px solid var(--line);
 }
@@ -681,21 +684,12 @@ footer {
 }
 
 /* Each picture is shown whole; where its shape differs from the frame,
-   a blurred copy of it fills the rest, so nobody is ever cut off. */
+   a plain fill takes the rest, so nobody is ever cut off. */
 .shot {
   position: relative;
   overflow: hidden;
-  background-position: center;
-  background-size: cover;
+  background: var(--preview-bg);
   cursor: zoom-in;
-}
-
-.shot::before {
-  content: '';
-  position: absolute;
-  inset: -24px;
-  background: inherit;
-  filter: blur(16px) brightness(.85);
 }
 
 .shot img {
